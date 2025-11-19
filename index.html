@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>گاوصندوق محرمانه</title>
+<style>
+body {
+    background: #8B5E3C; /* قهوه‌ای */
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.vault {
+    width: 260px;
+    height: 260px;
+    background: #A9745B;
+    border: 8px solid #654321;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 25px rgba(0,0,0,0.5); }
+    50% { box-shadow: 0 0 35px rgba(255,255,255,0.4); }
+    100% { box-shadow: 0 0 25px rgba(0,0,0,0.5); }
+}
+.dial {
+    width: 130px;
+    height: 130px;
+    background: #6B4226;
+    border: 6px solid #3D1F0C;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    letter-spacing: 3px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.7);
+    transition: transform 0.5s ease;
+}
+.dial.open {
+    transform: rotate(360deg);
+}
+.input-box {
+    margin-top: 25px;
+    text-align: center;
+}
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 180px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    text-align: center;
+}
+button {
+    margin-top: 12px;
+    padding: 10px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #3a8dd0;
+    color: #fff;
+}
+.secret-page {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #222;
+    color: #ff6347;
+    font-size: 26px;
+    text-align: center;
+    padding: 20px;
+}
+#personalMessage {
+    color: #fff;
+    font-size: 22px;
+    margin-top: 15px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="vault">
+    <div class="dial" id="dial">LOCK</div>
+</div>
+
+<div class="input-box">
+    <p>رمز گاوصندوق را وارد کنید:</p>
+    <input type="password" id="password" placeholder="-----">
+    <br>
+    <button onclick="checkPass()">باز کردن</button>
+</div>
+
+<div class="secret-page" id="secret">
+    <p id="reversedText"></p>
+    <p id="personalMessage"></p>
+</div>
+
+<audio id="vaultSound">
+    <source src="https://www.soundjay.com/mechanical/sounds/safe-open-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function reverseText(str){
+    return str.split('').reverse().join('');
+}
+
+function checkPass() {
+    var pass = document.getElementById("password").value;
+    var dial = document.getElementById("dial");
+    var secret = document.getElementById("secret");
+    var reversedText = document.getElementById("reversedText");
+    var personalMessage = document.getElementById("personalMessage");
+    var sound = document.getElementById("vaultSound");
+
+    if(pass === "113385"){
+        dial.classList.add('open');
+        sound.play();
+        setTimeout(() => {
+            document.body.querySelector('.vault').style.display = 'none';
+            document.body.querySelector('.input-box').style.display = 'none';
+            secret.style.display = 'flex';
+            reversedText.innerHTML = reverseText('حروف چاقو . ممد . اسهال');
+            personalMessage.innerHTML = 'داداش گلم خیلی ممنون که همیشه ازم حمایت کردی. منو ببخش خواهر خوبی نبودم؟';
+        }, 1000);
+    } else {
+        alert("رمز اشتباه است");
+    }
+}
+</script>
+
+</body>
+</html>
